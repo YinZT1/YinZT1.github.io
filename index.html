@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhitao Yin — Fudan University</title>
+  <meta name="description" content="Zhitao Yin, PhD student at Fudan University. Research on language agents, knowledge graphs, and retrieval-augmented generation.">
+  <meta property="og:title" content="Zhitao Yin — Fudan University">
+  <meta property="og:description" content="I study how language agents use knowledge graphs to reason about what a text leaves unsaid.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yinzt1.github.io/">
+  <meta property="og:image" content="https://yinzt1.github.io/assets/yin/starlight.png">
+  <meta property="og:image:alt" content="Zhitao Yin, PhD student at Fudan University. A starlit path through layers of paper mountains.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://yinzt1.github.io/">
+  <link rel="icon" href="assets/yin/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/yin/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/yin/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/yin/style.css">
+  <script src="assets/yin/site.js" defer></script>
+  <script src="assets/yin/journey.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.18c-3.2.7-3.88-1.35-3.88-1.35-.52-1.32-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.06a4.46 4.46 0 0 1 1.18 3.09c0 4.41-2.7 5.38-5.26 5.67.41.35.78 1.05.78 2.13v3.2c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  </svg>
+  <header class="masthead">
+    <a href="mailto:ztyin26@m.fudan.edu.cn" aria-label="Email Zhitao Yin" title="ztyin26@m.fudan.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+    <a href="https://github.com/YinZT1" aria-label="GitHub" title="GitHub · YinZT1"><svg aria-hidden="true"><use href="#github"/></svg></a>
+    <nav aria-label="Pages">
+      <a class="to-papers" href="#publications">
+        <span>Publication</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22M15 5l7 7-7 7"/></svg>
+      </a>
+      <a class="to-journey" href="#top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M9 5l-7 7 7 7"/></svg>
+        <span>Back to HomePage</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="theater" aria-label="Research journey" tabindex="-1">
+      <canvas id="landscape" aria-hidden="true"></canvas>
+      <div id="stops" role="group" aria-label="Research milestones" lang="en">
+        <button type="button" aria-pressed="true"><span>FDU PhD</span></button>
+        <button type="button" aria-pressed="false" aria-controls="rag"><span>RAG</span></button>
+        <button type="button" aria-pressed="false" aria-controls="agent"><span>Agent</span></button>
+      </div>
+      <div class="constellation" id="rag" role="group" aria-label="RAG projects" lang="en" hidden>
+        <button type="button" data-star="cwa" aria-pressed="false" class="primary"><span>CWAGraph</span></button>
+        <button type="button" data-star="com" aria-pressed="false"><span>ComLQ</span></button>
+        <button type="button" data-star="plan" aria-pressed="false"><span>PlanRAG</span></button>
+      </div>
+      <div class="constellation" id="agent" role="group" aria-label="Agent projects" lang="en" hidden>
+        <button type="button" data-star="rsi" aria-pressed="false" class="current"><span>RSI<small>In progress</small></span></button>
+        <button type="button" data-star="generic" aria-pressed="false"><span>GenericAgent</span></button>
+      </div>
+      <p id="thought" lang="en" aria-live="polite" aria-atomic="true"></p>
+      <div class="controls">
+        <div class="playback">
+          <button type="button" id="play" aria-label="Play journey" title="Play journey">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="playmark" d="M7 4L20 12 7 20Z"/><path class="pausemark" d="M6 4H10V20H6ZM14 4H18V20H14Z"/></svg>
+          </button>
+        </div>
+        <div class="pages">
+          <button type="button" id="prev" aria-label="Previous star" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3M10 5 3 12 10 19"/></svg></button>
+          <button type="button" id="next" aria-label="Next star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M14 5 21 12 14 19"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="papers">
+      <canvas id="paper-sky" aria-hidden="true"></canvas>
+      <div class="paper-scroll" tabindex="0" role="region" aria-labelledby="papers">
+        <div class="frame">
+          <div class="section-title">
+            <div>
+              <h1 id="papers">Publications</h1>
+              <p class="signature"><b>Zhitao Yin</b><span>PhD Student · Fudan University</span></p>
+            </div>
+            <button type="button" class="summaries" role="switch" aria-checked="false" aria-controls="works">
+              <span>Summaries</span><span class="track"></span>
+            </button>
+          </div>
+
+          <div id="works">
+            <!-- Duplicate an article to add another paper. Keep author names in publication order. -->
+            <article>
+              <div class="print" aria-hidden="true"><img src="assets/yin/graph.svg" alt=""></div>
+              <div>
+                <div class="venue">NeurIPS 2026</div>
+                <h2><a href="https://neurips.cc/virtual/2026/poster/149212">CWAGraph: Retrieving What Was Never Explicitly Identified in <span style="white-space:nowrap">Graph-Based RAG</span><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></h2>
+                <p class="authors"><b>Zhitao Yin</b>, Ruiheng Zhu, Ganlin Xu, Hongru Hou, Jiaqing Liang, Deqing Yang</p>
+                <p class="summary">A rule says that all members except one qualify. How can a system find that rule when asked about a member the rule never names? CWAGraph connects the rule to the entities it covers and records its exceptions.</p>
+              </div>
+            </article>
+            <article>
+              <div class="print" aria-hidden="true"><img src="assets/yin/tree.svg" alt=""></div>
+              <div>
+                <div class="venue">SIGMOD 2027</div>
+                <h2><a href="https://arxiv.org/abs/2607.00508">When RAG Meets Query Planning: Logical Query Trees for Resolving Exploratory Reasoning Problems<svg class="out" aria-hidden="true"><use href="#out"/></svg></a></h2>
+                <p class="authors">Ganlin Xu, Linghao Zhang, <b>Zhitao Yin</b>, Hongda Xi, Chen Yang, Jiaqing Liang, Weijia Lu, Sihang Jiang, Yanghua Xiao, Deqing Yang</p>
+                <p class="summary">When a question has no obvious solution path, the order of searches matters. PlanRAG breaks the question into smaller ones and builds a query tree to plan which searches to run together and how to combine their results.</p>
+                <a class="code" href="https://github.com/xgl-git/PlanRAG-main"><span>Code</span><svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </article>
+            <article>
+              <div class="print" aria-hidden="true"><img src="assets/yin/sets.svg" alt=""></div>
+              <div>
+                <div class="venue">AAAI 2026</div>
+                <h2><a href="https://arxiv.org/abs/2511.12004">ComLQ: Benchmarking Complex Logical Queries in Information Retrieval<svg class="out" aria-hidden="true"><use href="#out"/></svg></a></h2>
+                <p class="authors">Ganlin Xu, <b>Zhitao Yin</b>, Linghao Zhang, Jiaqing Liang, Weijia Lu, Xiaodong Zhang, Zhifei Yang, Sihang Jiang, Deqing Yang</p>
+                <p class="summary">Does adding “not” to a query change the passages a retriever finds? ComLQ tests how well retrieval models handle combinations of AND, OR, and NOT across 2,909 queries.</p>
+                <a class="code" href="https://github.com/xgl-git/ComLQR-main"><span>Code &amp; data</span><svg class="out" aria-hidden="true"><use href="#out"/></svg></a>
+              </div>
+            </article>
+          </div>
+          <footer class="colophon">© 2026 Zhitao Yin</footer>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

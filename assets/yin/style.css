@@ -1,0 +1,263 @@
+@font-face {
+  font-family: Newsreader;
+  src: url("fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("fonts/newsreader-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  --paper: #f9f8f4;
+  --ink: #1d1c1a;
+  --body: #464541;
+  --muted: #666560;
+  --rule: #d9d7cf;
+  --red: #d64022;
+  --accent: #b7361a;
+  --display: Newsreader, 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+  --page: min(85vw, 1250px);
+  color-scheme: light;
+}
+:root.dark {
+  --paper: #0a101e;
+  --ink: #f4f1e9;
+  --body: #ccc9c2;
+  --muted: #acaea9;
+  --rule: #303742;
+  --accent: #f5d69e;
+  --red: #e2ac71;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, h3 { margin: 0 }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background .4s, color .3s;
+}
+::selection { background: #ef765544 }
+.frame { width: var(--page); margin-inline: auto }
+a, button { color: inherit; text-decoration: none; transition: color .18s }
+a:hover, button:hover { color: var(--accent) }
+button { border: 0; padding: 0; cursor: pointer; background: none; font: inherit }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 5px }
+svg { display: block }
+.symbols { position: absolute; width: 0; height: 0 }
+:is(a,button):not(.logo) svg {
+  width: 19px; height: 19px; fill: none; stroke: currentColor;
+  stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+}
+:is(a,button):not(.logo) svg.out { width: 14px; height: 14px; stroke-width: 1.95; transition: transform .25s }
+a:hover svg.out { transform: translate(2px,-2px) }
+
+/* A borderless paper stage. Only the constellations and thoughts live in the scene. */
+:root { --gutter: clamp(18px,4.35vw,90px); --gold:#ffdfa6 }
+.dark { --ink:#faf5e9; --body:#cfd6e4; --muted:#acb6c6 }
+.masthead, .controls, .playback, .pages {display:flex;align-items:center;gap:6px}
+.masthead > a,.controls button {
+  width:44px;height:44px;display:grid;place-items:center;color:#f4f4f5dc;
+  border-radius:50%;transition:color .25s,background .25s,transform .25s;
+}
+.masthead > a:not(.logo) svg {width:21px;height:21px}
+.masthead > a:hover,.controls button:hover:not(:disabled) {
+  color:var(--gold);background:#ffefd515;transform:translateY(-2px)
+}
+.theater {
+  position:relative;isolation:isolate;width:100%;height:100vh;height:100svh;min-height:460px;
+  background:linear-gradient(#061021, #334970 70%, #080f1e);overflow:hidden;
+}
+#landscape {width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#stops button,.constellation button {
+  position:absolute;transform:translate(-50%,-50%);width:max-content;min-width:64px;height:86px;
+  display:grid;place-items:center;padding:0 6px;color:#edf3ff;letter-spacing:.02em;
+  text-shadow:0 1px 4px #000c,0 0 12px #071630,0 0 20px #091326;
+  border-radius:45%;touch-action:manipulation;
+}
+#stops button {font:420 clamp(22px,2.12vw,37px)/1 var(--display);letter-spacing:-.015em}
+#stops button span {transform:translateY(-1.52em);transition:transform .4s}
+#stops button[aria-pressed=true] span {color:var(--gold);transform:translateY(-1.76em)}
+#stops button:hover span {color:#ffdf97;transform:translateY(-1.88em)}
+.constellation {position:absolute;inset:0;pointer-events:none;opacity:var(--reveal,0)}
+.constellation button {pointer-events:auto;height:64px;min-width:52px;font-weight:460;font-size:clamp(13px,1.1vw,20px)}
+.constellation button span {display:block;transform:translateY(-1.68em);transition:color .25s}
+.constellation [data-star=plan] span {transform:translateY(1.6em)}
+.constellation button:is(.primary,.current) {
+  color:#fff0c9;font:500 clamp(21px,1.88vw,32px)/1.1 var(--display);height:88px;letter-spacing:-.018em
+}
+.constellation .primary span {transform:translateY(2.35em)}
+.constellation .current span {transform:translateY(2.24em)}
+.constellation small {display:block;font:470 clamp(10px,.85vw,14px)/1.4 'DM Sans',sans-serif;letter-spacing:.04em;color:#ceeaff}
+.constellation button:is(:hover,[aria-pressed=true]) span {color:#ffdc95}
+#thought {
+  pointer-events:none;position:absolute;opacity:0;text-wrap:balance;transform:translate(-50%,-100%);
+  text-align:center;color:#fff8e9;font:italic 410 clamp(21px,min(2vw,3.5svh),36px)/1.2 var(--display);
+  text-shadow:0 1px 4px #041126,0 0 16px #081733,0 0 9px #040f29;
+}
+#thought::before {
+  content:'';position:absolute;inset:-72% -18%;z-index:-1;
+  background:radial-gradient(ellipse,#05112a99 0%,#0717356e 37%,transparent 72%);
+}
+.controls {position:absolute;left:calc(var(--gutter) - 10px);right:calc(var(--gutter) - 10px);bottom:clamp(15px,3.8svh,54px);justify-content:space-between}
+.playback {width:94px}
+.controls :is(button,a) {color:#dedfeacc}
+#play svg {fill:currentColor;stroke:none;width:17px}
+#play .pausemark,#play.playing .playmark {display:none}
+#play.playing .pausemark {display:block}
+button:disabled {opacity:.32;cursor:default}
+html:not(.js) :is(.controls,#stops) {display:none}
+@media(max-width:760px),(max-aspect-ratio:9/10) {
+  .theater {min-height:560px}
+  #stops button {font-size:clamp(20px,5.25vw,29px);height:72px}
+  .constellation button {font-size:clamp(12px,3vw,16px);height:54px;min-width:46px}
+  .constellation button:is(.primary,.current) {font-size:clamp(18px,4.8vw,25px);height:68px}
+  .constellation .primary span {transform:translateY(1.91em)}
+  .constellation .current span {transform:translateY(2.06em)}
+  #thought {font-size:clamp(18px,4.45vw,25px)}
+  .controls {bottom:max(10px,2.1svh)}
+  .masthead,.pages,.playback {gap:0}
+}
+@media(max-height:480px) and (min-aspect-ratio:3/2) {
+  .theater {min-height:350px}
+  .constellation button:is(.primary,.current) {font-size:17px}
+  .constellation button {font-size:12px}
+  #stops button {font-size:18px}
+  #stops button span,#stops button[aria-pressed=true] span {transform:translateY(-1.4em)}
+  #thought {font-size:17px}
+  .controls {bottom:0}
+  .masthead {top:4px}
+}
+
+/* Two full-window scenes. The paper list owns its own scroll position. */
+:root {
+  --page:min(85vw,1120px);
+  --header-y:clamp(12px,3.25svh,42px);
+  --reader-top:calc(var(--header-y) + 57px);
+  --turn:cubic-bezier(.65,.04,.22,1);
+}
+html,body,main {height:100%;overflow:hidden;overflow:clip}
+main {position:fixed;inset:0;isolation:isolate}
+main .theater {position:absolute;inset:0;height:100%;min-height:0;transform-origin:30% 62%}
+.masthead {position:fixed;inset:var(--header-y) var(--gutter) auto calc(var(--gutter) - 10px);z-index:5;pointer-events:none}
+.masthead a {pointer-events:auto}
+.masthead nav {margin-left:auto}
+.masthead nav a {
+  display:flex;align-items:center;gap:13px;min-height:44px;font-size:15px;
+  color:#faf5e9;letter-spacing:.016em;font-weight:470;text-shadow:0 1px 5px #030c21;
+}
+.masthead nav a:hover {color:var(--gold)}
+.masthead nav a svg {width:23px;transition:transform .3s;stroke-width:1.3}
+.masthead .to-papers:hover svg {transform:translateX(4px)}
+.masthead .to-journey:hover svg {transform:translateX(-4px)}
+html:not(.reading) .to-journey,.reading .to-papers {display:none}
+#publications {
+  position:absolute;inset:0;overflow:hidden;background:#080f20;pointer-events:none;
+  clip-path:polygon(105% 0,120% 0,120% 100%,105% 100%,101% 77%,108% 39%);
+}
+.reading #publications {
+  clip-path:polygon(-9% 0,120% 0,120% 100%,-9% 100%,-13% 77%,-6% 39%);
+  pointer-events:auto;
+}
+#paper-sky {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paper-scroll {
+  position:absolute;inset:var(--reader-top) 0 0;overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#55657b transparent;scrollbar-width:thin;
+  transform:translateX(5%);opacity:0;
+}
+.paper-scroll:focus-visible {outline:none}
+.reading .paper-scroll {opacity:1;transform:none}
+.reading .theater {transform:translateX(-4%) scale(1.105);opacity:.46}
+.ready .theater {transition:transform .86s var(--turn),opacity .78s var(--turn)}
+.ready #publications {transition:clip-path .78s var(--turn)}
+.ready .paper-scroll {transition:transform .58s ease,opacity .34s ease}
+.ready.reading .paper-scroll {transition:transform .68s .24s cubic-bezier(.12,.68,.27,1), opacity .45s .31s ease}
+html:not(.js) .theater,html:not(.js) nav,html:not(.js) .summaries {display:none}
+html:not(.js) #publications {clip-path:none;pointer-events:auto}
+html:not(.js) .paper-scroll {opacity:1;transform:none}
+
+/* Publications */
+.frame {padding:clamp(12px,3vh,44px) 0 26px}
+.section-title,.signature,.summaries,.code {display:flex;align-items:center}
+.section-title {
+  align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding-bottom:clamp(18px,2.6vh,32px);border-bottom:1px solid #c3d2e37a
+}
+h1 {font:400 clamp(48px,5.2vw,79px)/1 var(--display);letter-spacing:-.05em}
+.signature {gap:13px;flex-wrap:wrap;row-gap:2px;margin-top:9px;font-size:15px;color:var(--muted)}
+.signature b {font-weight:540}
+.signature span::before {content:'';display:inline-block;width:3px;height:3px;vertical-align:middle;border-radius:50%;background:var(--gold);margin-right:13px}
+.summaries {gap:11px;font-size:14px;font-weight:470;padding-block:9px;color:var(--body)}
+.track {display:flex;align-items:center;width:31px;height:18px;background:#4b566b;border-radius:14px;padding:3px;transition:background .25s}
+.track::before {content:'';background:#fffffa;height:12px;width:12px;border-radius:50%;transition:transform .25s}
+[aria-checked=true] .track {background:#cc9456}
+[aria-checked=true] .track::before {transform:translateX(13px)}
+article {
+  --pad:clamp(22px,3.4vh,40px);
+  position:relative;padding:var(--pad) 6% var(--pad) 0;display:grid;
+  grid-template-columns:13% 1fr;gap:4%;border-bottom:1px solid #acbed638
+}
+.print {width:100%;align-self:center}
+.print img {display:block;width:100%;max-height:133px;filter:invert(1) hue-rotate(180deg)}
+.venue {font-size:13px;line-height:1.35;letter-spacing:.024em;font-weight:620;color:var(--gold);margin-bottom:8px}
+h2 {font:530 clamp(19px,1.61vw,25px)/1.27 'DM Sans',sans-serif;letter-spacing:-.027em;text-wrap:balance}
+h2 a::after {content:'';position:absolute;inset:0}
+h2 a:not(.logo) svg.out {width:23px;height:23px;position:absolute;right:0;top:var(--pad);stroke-width:1.45}
+.authors {text-wrap:pretty;color:var(--muted);font-size:14px;line-height:1.52;margin-top:8px;position:relative;width:fit-content}
+b {font-weight:650;color:var(--ink)}
+.summary {position:relative;margin-top:14px;color:var(--body);max-width:74ch;line-height:1.65}
+.js .summary {display:none}
+.js .expanded .summary {display:block}
+.code {position:relative;width:fit-content;gap:4px;margin-top:8px;font-size:14px;font-weight:540}
+.colophon {color:var(--muted);font-size:13px;padding-top:24px}
+@media(min-width:761px) and (max-height:800px) {
+  .frame {padding-top:8px}
+  .section-title {padding-bottom:15px}
+  h1 {font-size:50px}
+  .signature {font-size:14px;margin-top:5px}
+  article {--pad:17px;grid-template-columns:12% 1fr;gap:3%}
+  .print img {max-height:105px}
+  h2 {font-size:clamp(18px,1.55vw,21px)}
+  .authors {margin-top:6px;font-size:13.5px}
+  .venue,.code {font-size:13px}
+  .venue {margin-bottom:5px}
+  .code {margin-top:5px}
+}
+@media(max-width:1000px) {
+  :root {--page:89vw}
+}
+@media(max-width:760px) {
+  :root {--page:88vw;--header-y:12px}
+  .masthead nav a {gap:9px;font-size:14px}
+  .frame {padding-top:18px}
+  .section-title {gap:14px;padding-bottom:16px}
+  h1 {font-size:clamp(41px,8.3vw,54px)}
+  .signature {gap:9px;row-gap:0;font-size:13px;margin-top:8px}
+  .signature span::before {margin-right:9px}
+  .summaries {font-size:13px;gap:9px}
+  article {--pad:23px;display:block;padding-right:0}
+  .print {display:none}
+  .venue {font-size:12px;margin-bottom:11px}
+  h2 {font-size:19px}
+  h2 a:not(.logo) svg.out {width:20px;height:20px}
+  .authors {font-size:14px}
+  .summary {font-size:15px}
+}
+@media(max-width:370px) {
+  .signature {font-size:12px;gap:6px}
+  .signature span::before {margin-right:6px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {transition:none!important}
+}
